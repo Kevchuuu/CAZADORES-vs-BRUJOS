@@ -1,0 +1,23 @@
+import wollok.game.*
+import juego-manager.directorDeJuego.*
+
+program inicializarJuego {
+    const orquestador = directorDeJuego
+
+    game.width(58)
+    game.height(44)
+    game.cellSize(25)
+    game.title("Cazadores vs Brujos")
+    
+    keyboard.num1().onPressDo({orquestador.seccionActual().presionoUno()})
+    keyboard.num2().onPressDo({orquestador.seccionActual().presionoDos()})
+    keyboard.num3().onPressDo({orquestador.seccionActual().presionoTres()})
+    keyboard.right().onPressDo({orquestador.seccionActual().presionoDerecha()})
+    keyboard.left().onPressDo({orquestador.seccionActual().presionoIzquierda()})
+    keyboard.m().onPressDo({orquestador.seccionActual().presionoM()})
+    keyboard.enter().onPressDo({orquestador.seccionActual().presionoEnter()})
+    keyboard.c().onPressDo({orquestador.seccionActual().presionoC()})
+    game.boardGround("fondo_negro.png")
+    game.start()
+    orquestador.iniciarJuego()
+}
